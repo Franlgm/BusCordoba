@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Horarios, precios, ocupación y empresas de autobuses en Córdoba (España): Aucorsa, Alsa, Autocares San Sebastián y más.">
+<title>BusCórdoba · Horarios, precios y empresas de autobuses</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--tx:#1c1a17;--mu:#6a635a;--bd:#e5ded2;--ac:#9b1c1c;--ac2:#c8963e;--ok:#2e7d32;--mid:#c77c00;--hi:#c62828;--sh:0 4px 18px rgba(0,0,0,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#161412;--card:#221f1c;--tx:#f2ede5;--mu:#a89f92;--bd:#38332d;--ac:#e0524f;--ac2:#e2b15c;--ok:#81c784;--mid:#ffb74d;--hi:#ff8a80;--sh:0 4px 18px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--ac)}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+/* Header */
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--tx)}
+.logo b{color:var(--ac)}
+nav ul{display:flex;gap:4px;list-style:none;padding:0}
+nav a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--tx);font-size:.95rem}
+nav a:hover{background:var(--bd)}
+#burger{display:none;background:none;border:1px solid var(--bd);border-radius:8px;padding:6px 10px;font-size:1.2rem;color:var(--tx);cursor:pointer}
+/* Hero */
+.hero{background:linear-gradient(135deg,#7a1414,#b3261e 60%,#c8963e);color:#fff;padding:56px 0 90px}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;max-width:700px}
+.hero p{margin-top:12px;max-width:560px;opacity:.92;font-size:1.05rem}
+.planner{background:var(--card);color:var(--tx);border-radius:16px;box-shadow:var(--sh);padding:18px;margin-top:-50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;position:relative}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--mu);margin-bottom:4px}
+select,input[type=text],input[type=number],input[type=time]{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.btn{font:inherit;font-weight:700;padding:11px 18px;border:0;border-radius:10px;background:var(--ac);color:#fff;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+/* Sections */
+section{padding:48px 0 8px}
+h2{font-size:1.6rem;margin-bottom:6px}
+.lead{color:var(--mu);margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:var(--sh)}
+.note{background:color-mix(in srgb,var(--mid) 14%,var(--card));border:1px solid var(--mid);border-radius:10px;padding:10px 14px;font-size:.88rem;margin-bottom:16px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--bd)}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.78rem;font-weight:600;color:#fff}
+.t-Alsa{background:#1565c0}.t-SanSebastian{background:#2e7d32}.t-Aucorsa{background:#b3261e}.t-Cosmenbus{background:#6a1b9a}
+.meter{height:9px;background:var(--bd);border-radius:5px;overflow:hidden;min-width:90px}
+.meter i{display:block;height:100%;border-radius:5px}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.next .card{padding:14px}
+.next .t{font-size:1.7rem;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.row>*{flex:1 1 160px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid h3{margin:8px 0 4px}
+.grid p{color:var(--mu);font-size:.93rem;margin-bottom:8px}
+.res{font-size:1.5rem;font-weight:800;color:var(--ac)}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.about h3{margin-bottom:8px}
+.about p{color:var(--mu);margin-bottom:10px}
+.about ul{color:var(--mu);padding-left:18px}
+.about li{margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:14px;text-align:center}
+details{border-bottom:1px solid var(--bd);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mu);margin-top:6px}
+footer{margin-top:56px;background:var(--card);border-top:1px solid var(--bd);padding:28px 0;color:var(--mu);font-size:.88rem}
+@media(max-width:760px){
+#burger{display:block}
+nav ul{display:none;position:absolute;left:0;right:0;top:60px;background:var(--card);border-bottom:1px solid var(--bd);flex-direction:column;padding:8px 20px}
+nav ul.open{display:flex}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="logo" href="#inicio">🚌 Bus<b>Córdoba</b></a>
+<button id="burger" aria-label="Menú">☰</button>
+<nav><ul id="menu">
+<li><a href="#salidas">Salidas</a></li>
+<li><a href="#horarios">Horarios</a></li>
+<li><a href="#ocupacion">Ocupación</a></li>
+<li><a href="#precios">Precios</a></li>
+<li><a href="#empresas">Empresas</a></li>
+<li><a href="#nosotros">Quiénes somos</a></li>
+<li><a href="#faq">Ayuda</a></li>
+</ul></nav>
+</div>
+</header>
+
+<div class="hero" id="inicio">
+<div class="wrap">
+<h1>Todos los autobuses de Córdoba en un solo sitio</h1>
+<p>Consulta horarios, precios y ocupación de Aucorsa, Alsa, Autocares San Sebastián y otras empresas que operan en la ciudad y la provincia.</p>
+</div>
+</div>
+
+<div class="wrap">
+<div class="planner">
+<div><label for="pd">Destino</label><select id="pd"></select></div>
+<div><label for="ph">Salir a partir de</label><input type="time" id="ph"></div>
+<div><label for="pe">Empresa</label><select id="pe"><option value="">Todas</option></select></div>
+<div><button class="btn" id="pb" style="width:100%">Buscar autobús</button></div>
+</div>
+</div>
+
+<main class="wrap">
+
+<section id="salidas">
+<h2>Próximas salidas</h2>
+<p class="lead" id="slead"></p>
+<div class="note"><b>Datos de ejemplo.</b> Los horarios, líneas y precios de esta página son orientativos y no oficiales: confirma siempre en la web de cada empresa.</div>
+<div class="next" id="next"></div>
+</section>
+
+<section id="horarios">
+<h2>Horarios</h2>
+<p class="lead">Salidas desde la Estación de Autobuses de Córdoba (junto a Córdoba Central).</p>
+<div class="row">
+<div><label for="fd">Buscar destino</label><input type="text" id="fd" placeholder="Ej.: Sevilla"></div>
+<div><label for="fe">Empresa</label><select id="fe"><option value="">Todas</option></select></div>
+<div><label for="fn">Mostrar</label><select id="fn"><option value="1">Solo próximas</option><option value="0">Todo el día</option></select></div>
+</div>
+<div class="card tbl"><table><thead><tr><th>Salida</th><th>Destino</th><th>Empresa</th><th>Duración</th><th>Desde</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section id="ocupacion">
+<h2>Ocupación estimada</h2>
+<p class="lead">Una idea de lo llenos que van los autobuses según la franja horaria.</p>
+<div class="note"><b>Simulación.</b> Las empresas no publican su ocupación en tiempo real, así que estos porcentajes los genera la página con un modelo sencillo (más alta en horas punta). Para datos reales haría falta una API del operador.</div>
+<div class="card tbl"><table><thead><tr><th>Salida</th><th>Destino</th><th>Empresa</th><th>Ocupación</th><th></th></tr></thead><tbody id="oc"></tbody></table></div>
+</section>
+
+<section id="precios">
+<h2>Precios</h2>
+<p class="lead">Tarifas orientativas y calculadora de viaje.</p>
+<div class="grid">
+<div class="card tbl"><table style="min-width:0"><thead><tr><th>Trayecto</th><th>Desde</th></tr></thead><tbody id="pr"></tbody></table></div>
+<div class="card">
+<h3 style="margin-bottom:12px">Calculadora</h3>
+<div class="row"><div><label for="cd">Trayecto</label><select id="cd"></select></div></div>
+<div class="row">
+<div><label for="cp">Viajero</label><select id="cp"><option value="1">Adulto</option><option value=".8">Joven (aprox. −20 %)</option><option value=".7">Mayor / familia numerosa (aprox. −30 %)</option></select></div>
+<div><label for="cn">Billetes</label><input type="number" id="cn" min="1" value="1"></div>
+<div><label for="cv">Tipo</label><select id="cv"><option value="1">Solo ida</option><option value="1.9">Ida y vuelta</option></select></div>
+</div>
+<p style="color:var(--mu)">Total estimado</p><div class="res" id="ct"></div>
+</div>
+</div>
+</section>
+
+<section id="empresas">
+<h2>Empresas de autobuses</h2>
+<p class="lead">Quién opera qué en Córdoba y su provincia.</p>
+<div class="grid">
+<div class="card"><span class="tag t-Aucorsa">Urbano</span><h3>Aucorsa</h3><p>Transporte urbano de la ciudad de Córdoba. Billete sencillo y tarjetas recargables.</p><a href="https://aucorsa.es" target="_blank" rel="noopener">aucorsa.es</a></div>
+<div class="card"><span class="tag t-Alsa">Larga distancia</span><h3>Alsa</h3><p>Conexiones con Madrid, Sevilla, Málaga, Granada y otras capitales.</p><a href="https://www.alsa.es" target="_blank" rel="noopener">alsa.es</a></div>
+<div class="card"><span class="tag t-SanSebastian">Provincial</span><h3>Autocares San Sebastián</h3><p>Líneas interurbanas hacia los pueblos de la provincia de Córdoba.</p><a href="https://www.autocaressansebastian.com" target="_blank" rel="noopener">Web de la empresa</a></div>
+<div class="card"><span class="tag t-Cosmenbus">Por confirmar</span><h3>Cosmenbus</h3><p>Servicios pendientes de verificar. Consulta su web antes de planificar el viaje.</p></div>
+<div class="card"><span class="tag" style="background:#555">Información</span><h3>Consorcio de Transporte</h3><p>Información y tarifas integradas del área metropolitana de Córdoba.</p><a href="https://www.consorciotransportecordoba.es" target="_blank" rel="noopener">Consorcio</a></div>
+</div>
+</section>
+
+<section id="nosotros">
+<h2>Quiénes somos</h2>
+<p class="lead">BusCórdoba, tu guía del transporte en autobús en Córdoba.</p>
+<div class="about">
+<div class="card">
+<h3>Nuestra misión</h3>
+<p><b>BusCórdoba</b> es una plataforma informativa creada para facilitar los desplazamientos en autobús por la ciudad de Córdoba y su provincia. Reunimos en un único sitio los horarios, los precios y las empresas que operan en la zona, como Aucorsa, Alsa o Autocares San Sebastián, para que planificar un viaje sea rápido y sencillo.</p>
+<p>No somos una empresa de transporte ni vendemos billetes: somos un punto de consulta independiente que te redirige a la web oficial de cada operador para confirmar y comprar tu viaje.</p>
+</div>
+<div class="card">
+<h3>Nuestros valores</h3>
+<ul>
+<li><b>Claridad:</b> información ordenada y fácil de entender.</li>
+<li><b>Transparencia:</b> avisamos cuando un dato es orientativo o simulado.</li>
+<li><b>Independencia:</b> sin vinculación comercial con ninguna empresa.</li>
+<li><b>Movilidad sostenible:</b> fomentamos el uso del transporte público.</li>
+</ul>
+</div>
+</div>
+<div class="stats">
+<div class="card"><div class="res">5</div><small>empresas y entidades</small></div>
+<div class="card"><div class="res">12</div><small>salidas diarias de ejemplo</small></div>
+<div class="card"><div class="res">Córdoba</div><small>ciudad y provincia</small></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>Contacto</h3>
+<p>📍 Córdoba, Andalucía, España<br>✉️ <a href="mailto:info@buscordoba.es">info@buscordoba.es</a><br>🕘 Atención: lunes a viernes, 9:00–18:00</p>
+<p><small>Los datos de contacto son de ejemplo: sustitúyelos por los de tu empresa.</small></p>
+</div>
+</section>
+
+<section id="faq">
+<h2>Preguntas frecuentes</h2>
+<div class="card">
+<details><summary>¿Dónde está la estación de autobuses?</summary><p>En el entorno de la estación de tren Córdoba Central, en la zona de Glorieta de las Tres Culturas.</p></details>
+<details><summary>¿Puedo comprar el billete online?</summary><p>Sí, en las webs de Alsa y de las demás empresas, o en las taquillas de la estación.</p></details>
+<details><summary>¿Son fiables los horarios de esta página?</summary><p>Son de ejemplo. Antes de viajar, confirma siempre salidas y precios en la web oficial de la empresa.</p></details>
+<details><summary>¿La ocupación es real?</summary><p>No, es una estimación simulada. Las empresas no ofrecen ese dato en abierto.</p></details>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">BusCórdoba · Proyecto informativo no oficial, sin vinculación con ninguna de las empresas mencionadas. Datos orientativos. Córdoba, España.</div>
+</footer>
+
+<script>
+const R=[
+["07:00","Sevilla","Alsa","1h 40m",13],["08:30","Madrid","Alsa","4h 30m",24],["09:15","Málaga","Alsa","2h 15m",15],
+["10:00","Granada","Alsa","3h",18],["11:30","Palma del Río","San Sebastián","1h",5],["12:45","Montilla","San Sebastián","1h 10m",4.5],
+["14:00","Sevilla","Alsa","1h 40m",13],["15:30","Lucena","San Sebastián","1h 30m",6],["17:00","Madrid","Alsa","4h 30m",24],
+["18:30","Palma del Río","San Sebastián","1h",5],["20:00","Málaga","Alsa","2h 15m",15],["21:15","Baena","San Sebastián","1h 20m",5.5]];
+const $=id=>document.getElementById(id);
+const eur=n=>n.toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+const mins=t=>{const[a,b]=t.split(":");return +a*60+ +b};
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const cls=e=>"t-"+e.replace(/\s|á/g,m=>m===" "?"":"a");
+const tag=e=>`<span class="tag ${cls(e)}">${e}</span>`;
+const dests=[...new Set(R.map(r=>r[1]))].sort();
+const emps=[...new Set(R.map(r=>r[2]))];
+const prices=dests.map(d=>{const r=R.find(x=>x[1]===d);return[d,r[4],r[2]]});
+prices.push(["Línea urbana (Aucorsa)",1.3,"Aucorsa"]);
+
+function occ(t,d){let s=0;for(const c of t+d)s=(s*31+c.charCodeAt(0))%97;const h=mins(t)/60;return Math.min(98,20+s%55+((h>=7&&h<10)||(h>=17&&h<20)?20:0))}
+const col=v=>v<50?"var(--ok)":v<80?"var(--mid)":"var(--hi)";
+const lab=v=>v<50?"Tranquilo":v<80?"Moderado":"Muy lleno";
+
+function filtro(){
+const d=$("fd").value.toLowerCase(),e=$("fe").value,n=$("fn").value==="1";
+return R.filter(r=>r[1].toLowerCase().includes(d)&&(!e||r[2]===e)&&(!n||mins(r[0])>=nowM()))}
+function horarios(){
+$("tb").innerHTML=filtro().map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${tag(r[2])}</td><td>${r[3]}</td><td>${eur(r[4])}</td></tr>`).join("")||`<tr><td colspan="5">No hay salidas con esos filtros.</td></tr>`}
+function proximas(){
+const dd=$("pd").value,ee=$("pe").value,h=$("ph").value?mins($("ph").value):nowM();
+const l=R.filter(r=>(!dd||r[1]===dd)&&(!ee||r[2]===ee)&&mins(r[0])>=h).slice(0,4);
+$("slead").textContent=dd||ee?`Resultados para tu búsqueda${dd?" a "+dd:""}.`:"Las siguientes salidas desde la estación.";
+$("next").innerHTML=l.map(r=>`<div class="card"><div class="t">${r[0]}</div><b>${r[1]}</b><div style="margin:6px 0">${tag(r[2])}</div><small style="color:var(--mu)">${r[3]} · desde ${eur(r[4])}</small></div>`).join("")||`<div class="card">No quedan salidas con esos criterios hoy.</div>`}
+function ocupacion(){
+$("oc").innerHTML=R.filter(r=>mins(r[0])>=nowM()).slice(0,8).map(r=>{const v=occ(r[0],r[1]);
+return `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${tag(r[2])}</td><td><div class="meter"><i style="width:${v}%;background:${col(v)}"></i></div></td><td>${v} % · ${lab(v)}</td></tr>`}).join("")||`<tr><td colspan="5">No quedan salidas hoy.</td></tr>`}
+function calc(){$("ct").textContent=eur(prices[$("cd").value][1]*$("cp").value*Math.max(1,$("cn").value)*$("cv").value)}
+
+$("pd").innerHTML='<option value="">Cualquiera</option>'+dests.map(d=>`<option>${d}</option>`).join("");
+emps.forEach(e=>{$("pe").add(new Option(e,e));$("fe").add(new Option(e,e))});
+$("pr").innerHTML=prices.map(p=>`<tr><td>${p[0]}</td><td><b>${eur(p[1])}</b></td></tr>`).join("");
+$("cd").innerHTML=prices.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");
+$("ph").value=String(Math.floor(nowM()/60)).padStart(2,"0")+":"+String(nowM()%60).padStart(2,"0");
+$("pb").onclick=()=>{proximas();$("salidas").scrollIntoView()};
+["fd","fe","fn"].forEach(i=>$(i).oninput=horarios);
+["cd","cp","cn","cv"].forEach(i=>$(i).oninput=calc);
+$("burger").onclick=()=>$("menu").classList.toggle("open");
+$("menu").onclick=()=>$("menu").classList.remove("open");
+function tick(){proximas();horarios();ocupacion()}
+calc();tick();setInterval(tick,60000);
+</script>
+</body>
+</html>
